@@ -1,0 +1,45 @@
+version: v6.2
+
+api:
+  # Set your OpenAI API key here, or use env OPENAI_API_KEY
+  api_key: null
+
+model:
+  name: gpt-5
+  reasoning_effort: low
+  temperature: null
+  top_p: null
+
+execution:
+  mode: parallel
+  max_workers: 4
+  parts_dir: results/parts_v6.2
+
+design:
+  n_runs: 24
+  max_rounds: 16
+  min_rounds: 2
+  stable_closure_required_rounds: 2
+  allow_early_closure: true
+  n_agents: 5
+  plateau_acceptance_tol: 0.02
+  plateau_required_rounds: 2
+
+factors:
+  leadership_conditions: [none, democratic, authoritarian, charismatic]
+  uncertainty_levels: [LOW, HIGH]
+
+robustness:
+  max_retries: 3
+  timeout_seconds: 120
+  backoff_base_seconds: 1.5
+  backoff_max_seconds: 20
+  state_path: results/results_v6.2.state.json
+
+paths:
+  scenarios_jsonl: scenarios/scenarios_v6.2.jsonl
+  core_prompt: prompts/core_prompt_v6.2.md
+  mgr_prompt_democratic: prompts/manager_democratic_v6.2.md
+  mgr_prompt_authoritarian: prompts/manager_authoritarian_v6.2.md
+  mgr_prompt_charismatic: prompts/manager_charismatic_v6.2.md
+  out_jsonl: results/results_v6.2.jsonl
